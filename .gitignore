@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+.env
+venv/
+env/
+.DS_Store
+*.mp4
+*.avi
+asl_training_history.json
+isl_training_history.json
+training_history.json
