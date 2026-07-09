@@ -107,13 +107,15 @@ MIN_TRACKING_CONFIDENCE = 0.5
 ROI_PADDING = 40                  # pixels around bounding box
 
 # ──────────────────────────────────────────────
-# Grok API  (LLM sentence correction)
+# Groq API  (LLM sentence correction)
 # ──────────────────────────────────────────────
-GROK_API_KEY = os.environ.get("GROK_API_KEY", "")      # ← set GROK_API_KEY environment variable or paste your xAI API key here
-GROK_BASE_URL = "https://api.x.ai/v1"
-GROK_MODEL = "grok-3-mini"
-GROK_MAX_TOKENS = 256
-GROK_TIMEOUT = 15                 # seconds
+GROQ_API_KEY = os.environ.get("GROQ_API_KEY", "")      # ← set GROQ_API_KEY environment variable or paste your Groq API key here
+GROQ_BASE_URL = "https://api.groq.com/openai/v1"
+GROQ_MODEL = "llama-3.1-8b-instant"
+GROQ_MAX_TOKENS = 256
+GROQ_TIMEOUT = 15                 # seconds
+
+
 
 # ──────────────────────────────────────────────
 # Text-to-Speech

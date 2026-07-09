@@ -1,14 +1,13 @@
 """
-LLM integration for sentence correction via the Grok API (xAI).
+LLM integration for sentence correction.
 
-Uses the OpenAI-compatible SDK pointed at https://api.x.ai/v1.
+Uses Groq API via OpenAI-compatible SDK.
+
 All network / API errors are caught and returned as human-readable strings
 so the calling layer never has to deal with raw exceptions.
 """
 
 import logging
-
-from openai import OpenAI, AuthenticationError, RateLimitError, APITimeoutError, APIConnectionError, APIError
 
 import config
 
@@ -31,48 +30,27 @@ SYSTEM_PROMPT = (
 )
 
 
-def correct_sentence(
+def _correct_with_groq(
     sentence: str,
-    api_key: str = "",
-    model: str = config.GROK_MODEL,
-    max_tokens: int = config.GROK_MAX_TOKENS,
-    timeout: float = config.GROK_TIMEOUT,
+    api_key: str,
+    model: str,
+    max_tokens: int,
+    timeout: float,
 ) -> tuple[str, bool]:
-    """Send *sentence* to Grok for grammar / spelling correction.
-
-    Parameters
-    ----------
-    sentence : str
-        Raw sentence captured from ASL prediction.
-    api_key : str
-        xAI API key.  Falls back to ``config.GROK_API_KEY`` if empty.
-    model : str
-        Grok model identifier.
-    max_tokens : int
-        Maximum response length.
-    timeout : float
-        Request timeout in seconds.
-
-    Returns
-    -------
-    tuple[str, bool]
-        ``(corrected_sentence, success)`` — on failure the first element
-        contains a user-friendly error message.
-    """
-    key = api_key or config.GROK_API_KEY
-    if not key:
-        msg = "Grok API key is not configured. Please set it in config.py."
-        logger.warning(msg)
-        return msg, False
-
-    sentence = sentence.strip()
-    if not sentence:
-        return "No sentence to correct.", False
+    """Call the Groq API via OpenAI-compatible SDK."""
+    from openai import (
+        OpenAI,
+        AuthenticationError,
+        RateLimitError,
+        APITimeoutError,
+        APIConnectionError,
+        APIError,
+    )
 
     try:
         client = OpenAI(
-            api_key=key,
-            base_url=config.GROK_BASE_URL,
+            api_key=api_key,
+            base_url=config.GROQ_BASE_URL,
             timeout=timeout,
         )
         response = client.chat.completions.create(
@@ -88,35 +66,85 @@ def correct_sentence(
         )
 
         corrected = response.choices[0].message.content.strip()
-        logger.info("LLM correction: '%s' → '%s'", sentence, corrected)
+        logger.info("Groq correction: '%s' → '%s'", sentence, corrected)
         return corrected, True
 
     except AuthenticationError:
-        msg = "Grok API authentication failed. Check your API key in config.py."
+        msg = "Groq API authentication failed. Check your API key in config.py."
         logger.error(msg)
         return msg, False
 
     except RateLimitError:
-        msg = "Grok API rate limit reached. Please wait and try again."
+        msg = "Groq API rate limit reached. Please wait and try again."
         logger.warning(msg)
         return msg, False
 
     except APITimeoutError:
-        msg = "Grok API request timed out. Check your internet connection."
+        msg = "Groq API request timed out. Check your internet connection."
         logger.warning(msg)
         return msg, False
 
     except APIConnectionError:
-        msg = "Cannot connect to Grok API. Check your internet connection."
+        msg = "Cannot connect to Groq API. Check your internet connection."
         logger.warning(msg)
         return msg, False
 
     except APIError as exc:
-        msg = f"Grok API error: {exc}"
+        msg = f"Groq API error: {exc}"
         logger.error(msg)
         return msg, False
 
     except Exception as exc:
-        msg = f"Unexpected error calling Grok API: {exc}"
+        msg = f"Unexpected error calling Groq API: {exc}"
         logger.exception(msg)
         return msg, False
+
+
+def correct_sentence(
+    sentence: str,
+    api_key: str = "",
+    model: str = "",
+    max_tokens: int = 0,
+    timeout: float = 0,
+) -> tuple[str, bool]:
+    """Send *sentence* to an LLM for grammar / spelling correction.
+
+    Uses Groq API.
+
+    Parameters
+    ----------
+    sentence : str
+        Raw sentence captured from sign-language prediction.
+    api_key : str
+        Override API key (auto-detected if empty).
+    model : str
+        Override model name (auto-detected if empty).
+    max_tokens : int
+        Maximum response length (auto-detected if 0).
+    timeout : float
+        Request timeout in seconds (auto-detected if 0).
+
+    Returns
+    -------
+    tuple[str, bool]
+        ``(corrected_sentence, success)`` — on failure the first element
+        contains a user-friendly error message.
+    """
+    sentence = sentence.strip()
+    if not sentence:
+        return "No sentence to correct.", False
+
+    groq_key = api_key or config.GROQ_API_KEY
+    if groq_key:
+        logger.info("Using Groq API for sentence correction")
+        return _correct_with_groq(
+            sentence,
+            api_key=groq_key,
+            model=model or config.GROQ_MODEL,
+            max_tokens=max_tokens or config.GROQ_MAX_TOKENS,
+            timeout=timeout or config.GROQ_TIMEOUT,
+        )
+
+    msg = "No LLM API key configured. Set GROQ_API_KEY in config.py."
+    logger.warning(msg)
+    return msg, False
