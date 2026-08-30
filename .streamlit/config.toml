@@ -2,8 +2,8 @@
 showSidebarNavigation = false
 
 [theme]
-primaryColor = "#6C63FF"
-backgroundColor = "#0a0e1a"
-secondaryBackgroundColor = "#111827"
-textColor = "#e2e8f0"
-font = "sans serif"
+primaryColor             = "#00E676"
+backgroundColor          = "#08090B"
+secondaryBackgroundColor = "#101216"
+textColor                = "#F4F4F0"
+font                     = "sans serif"

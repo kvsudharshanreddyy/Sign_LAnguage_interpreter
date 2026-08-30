@@ -54,658 +54,599 @@ st.set_page_config(
     initial_sidebar_state="expanded",
 )
 
-# ──────────────────────────────────────────────
-# Premium CSS Injection (Ultra-Dark Cyber Aesthetic)
-# ──────────────────────────────────────────────
+# ─────────────────────────────────────────────────────────────
+# SIGN / LANGUAGE — Phenomenon Studio–inspired Design System
+# ─────────────────────────────────────────────────────────────
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+    /* ══════════════════════════════════════════════════════════
+       FONTS
+    ══════════════════════════════════════════════════════════ */
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,300;1,14..32,400&family=Manrope:wght@300;400;500;600;700;800&display=swap');
 
+    /* ══════════════════════════════════════════════════════════
+       DESIGN TOKENS
+    ══════════════════════════════════════════════════════════ */
     :root {
-        --bg-color: #06080f;
-        --bg-surface: #0d1117;
-        --card-bg: rgba(13, 17, 23, 0.85);
-        --card-bg-hover: rgba(18, 24, 34, 0.95);
-        --card-border: rgba(108, 99, 255, 0.12);
-        --card-border-hover: rgba(108, 99, 255, 0.35);
-        --accent-primary: #6C63FF;
-        --accent-primary-light: #8B83FF;
-        --accent-secondary: #00D4AA;
-        --accent-tertiary: #FF6B9D;
-        --accent-glow: rgba(108, 99, 255, 0.15);
-        --accent-glow-strong: rgba(108, 99, 255, 0.3);
-        --accent-isl: #FF8C42;
-        --accent-isl-glow: rgba(255, 140, 66, 0.15);
-        --text-main: #e2e8f0;
-        --text-secondary: #cbd5e1;
-        --text-muted: #64748b;
-        --text-dim: #475569;
-        --success: #10b981;
-        --success-glow: rgba(16, 185, 129, 0.15);
-        --warning: #f59e0b;
-        --danger: #ef4444;
-        --header-height: 56px;
-        --radius-sm: 8px;
-        --radius-md: 14px;
-        --radius-lg: 20px;
-        --radius-xl: 28px;
-        --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-        --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.4);
-        --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.5);
-        --shadow-glow: 0 0 40px rgba(108, 99, 255, 0.08);
-        --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-        --transition-smooth: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-        --transition-spring: 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+        --c-base:     #08090B;
+        --c-raised:   #101216;
+        --c-surface:  #17191E;
+        --c-overlay:  #1E2028;
+        --c-border:   #292C33;
+        --c-border-hi:#3A3E48;
+        --c-accent:   #00E676;
+        --c-accent-lo:rgba(0,230,118,0.1);
+        --c-accent-hi:rgba(0,230,118,0.22);
+        --c-text-0:   #F4F4F0;
+        --c-text-1:   #C8CAD0;
+        --c-text-2:   #92969E;
+        --c-text-3:   #52565E;
+        --c-ok:       #2EA96A;
+        --c-warn:     #C8891A;
+        --c-err:      #C44040;
+        --r-xs:  3px;  --r-sm: 6px;  --r-md: 10px;  --r-lg: 16px;
+        --sh-sm: 0 1px 3px rgba(0,0,0,0.5);
+        --sh-md: 0 4px 20px rgba(0,0,0,0.45);
+        --sh-lg: 0 12px 40px rgba(0,0,0,0.55);
+        --ease:  220ms cubic-bezier(.4,0,.2,1);
+        --ease-s:160ms cubic-bezier(.4,0,.2,1);
+
+        /* ── Legacy aliases so existing inline HTML keeps working ── */
+        --bg-color:            #08090B;
+        --bg-base:             #08090B;
+        --bg-elevated:         #101216;
+        --bg-surface:          #17191E;
+        --bg-overlay:          #1E2028;
+        --card-bg:             #17191E;
+        --card-bg-hover:       #1E2028;
+        --card-border:         #292C33;
+        --card-border-hover:   #3A3E48;
+        --card-border-focus:   #00E676;
+        --accent:              #00E676;
+        --accent-primary:      #00E676;
+        --accent-primary-light:#5BAAEC;
+        --accent-secondary:    #2BA5A5;
+        --accent-tertiary:     #7A8FA6;
+        --accent-isl:          #2BA5A5;
+        --accent-glow:         rgba(0,230,118,0.1);
+        --accent-dim:          rgba(0,230,118,0.1);
+        --accent-isl-dim:      rgba(43,165,165,0.1);
+        --text-main:           #F4F4F0;
+        --text-primary:        #F4F4F0;
+        --text-secondary:      #92969E;
+        --text-muted:          #52565E;
+        --text-dim:            #383C44;
+        --success:             #2EA96A;
+        --success-glow:        rgba(46,169,106,0.1);
+        --warning:             #C8891A;
+        --danger:              #C44040;
+        --header-height:       58px;
+        --header-h:            58px;
+        --radius-sm:  6px;   --radius-md: 10px;
+        --radius-lg:  16px;  --radius-xl: 22px;
+        --shadow-sm:  0 1px 3px rgba(0,0,0,0.5);
+        --shadow-md:  0 4px 20px rgba(0,0,0,0.45);
+        --shadow-lg:  0 12px 40px rgba(0,0,0,0.55);
+        --shadow-card:0 1px 3px rgba(0,0,0,0.5),0 4px 20px rgba(0,0,0,0.35);
+        --shadow-hover:0 2px 8px rgba(0,0,0,0.6),0 8px 32px rgba(0,0,0,0.45);
+        --shadow-blue: 0 0 0 1px rgba(0,230,118,0.28);
+        --shadow-glow: none;
+        --transition-fast:   160ms cubic-bezier(.4,0,.2,1);
+        --transition-smooth: 220ms cubic-bezier(.4,0,.2,1);
+        --transition-spring: 300ms cubic-bezier(.34,1.56,.64,1);
+        --t-fast:  160ms cubic-bezier(.4,0,.2,1);
+        --t-smooth:220ms cubic-bezier(.4,0,.2,1);
     }
+
+    /* ══════════════════════════════════════════════════════════
+       GLOBAL BASE
+    ══════════════════════════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; }
 
     html, body, [class*="css"] {
-        font-family: 'Inter', 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif !important;
-        background-color: var(--bg-color) !important;
-        color: var(--text-main);
+        font-family: 'Inter','Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif !important;
+        background-color: var(--c-base) !important;
+        color: var(--c-text-1) !important;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
     }
 
-    /* ═══════════════════════════════════════════════
-       Premium Animated Background with Aurora Blobs
-       ═══════════════════════════════════════════════ */
     .stApp {
-        background-color: var(--bg-color) !important;
-        background-image:
-            radial-gradient(ellipse 600px 600px at 10% 20%, rgba(108, 99, 255, 0.07) 0%, transparent 70%),
-            radial-gradient(ellipse 500px 500px at 80% 10%, rgba(0, 212, 170, 0.05) 0%, transparent 70%),
-            radial-gradient(ellipse 700px 700px at 60% 80%, rgba(255, 107, 157, 0.04) 0%, transparent 70%),
-            radial-gradient(ellipse 400px 400px at 30% 70%, rgba(108, 99, 255, 0.04) 0%, transparent 70%);
-        animation: aurora-drift 20s ease-in-out infinite alternate;
+        background-color: var(--c-base) !important;
+        background-image: none !important;
     }
+    .stApp::before { display: none !important; }
 
-    @keyframes aurora-drift {
-        0%   { background-position: 0% 0%, 100% 0%, 60% 100%, 30% 70%; }
-        33%  { background-position: 10% 30%, 90% 20%, 50% 80%, 40% 60%; }
-        66%  { background-position: 5% 10%, 85% 5%, 55% 90%, 35% 75%; }
-        100% { background-position: 15% 25%, 95% 15%, 65% 85%, 25% 65%; }
-    }
-
-    /* Subtle dot grid overlay */
-    .stApp::before {
-        content: '';
-        position: fixed;
-        top: 0; left: 0; width: 100vw; height: 100vh;
-        background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-        background-size: 32px 32px;
-        z-index: -1;
-        pointer-events: none;
-        mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
-        -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 80%);
-    }
-
-    /* ═══════════════════════════════════════════════
-       Sticky Top Header — Frosted Glass
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       HEADER — minimal frosted midnight bar
+    ══════════════════════════════════════════════════════════ */
     .sticky-header {
         position: fixed;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: var(--header-height);
-        background: rgba(6, 8, 15, 0.75);
-        backdrop-filter: blur(24px) saturate(180%);
-        -webkit-backdrop-filter: blur(24px) saturate(180%);
-        border-bottom: 1px solid rgba(108, 99, 255, 0.1);
+        top: 0; left: 0; right: 0;
+        height: 58px;
+        background: rgba(8,9,11,0.92);
+        backdrop-filter: blur(28px) saturate(150%);
+        -webkit-backdrop-filter: blur(28px) saturate(150%);
+        border-bottom: 1px solid var(--c-border);
         z-index: 999999;
         display: flex;
         justify-content: space-between;
         align-items: center;
-        padding: 0 28px;
-        box-shadow: 0 1px 30px rgba(0, 0, 0, 0.5), 0 0 60px rgba(108, 99, 255, 0.03);
+        padding: 0 32px;
     }
+
     .header-left, .header-right {
-        display: flex;
-        align-items: center;
-        gap: 14px;
+        display: flex; align-items: center; gap: 20px;
     }
+
     .header-brand {
-        font-weight: 900;
-        font-size: 1.15rem;
-        background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        letter-spacing: -0.5px;
-        font-family: 'Space Grotesk', sans-serif;
+        font-family: 'Manrope', sans-serif;
+        font-weight: 700;
+        font-size: 0.88rem;
+        color: var(--c-text-0);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
     }
 
-    /* Offset main content under header */
     .main .block-container {
-        padding-top: calc(var(--header-height) + 24px) !important;
-        max-width: 1400px;
+        padding-top: calc(58px + 36px) !important;
+        max-width: 1320px;
+        padding-left: 2.5rem !important;
+        padding-right: 2.5rem !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Sidebar — Frosted Dark Glass
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       SIDEBAR — clean navigation rail
+    ══════════════════════════════════════════════════════════ */
     section[data-testid="stSidebar"] {
-        background: rgba(6, 8, 15, 0.92) !important;
-        backdrop-filter: blur(30px) saturate(150%);
-        -webkit-backdrop-filter: blur(30px) saturate(150%);
-        border-right: 1px solid rgba(108, 99, 255, 0.08);
-        box-shadow: 4px 0 40px rgba(0, 0, 0, 0.3);
+        background: var(--c-raised) !important;
+        border-right: 1px solid var(--c-border) !important;
+        box-shadow: none;
     }
 
     section[data-testid="stSidebar"] [data-testid="stMarkdownContainer"] p {
-        color: var(--text-secondary);
+        color: var(--c-text-2) !important;
+        font-size: 0.82rem;
     }
 
-    /* Sidebar radio buttons — pill style */
-    section[data-testid="stSidebar"] [role="radiogroup"] {
-        gap: 4px !important;
-    }
+    section[data-testid="stSidebar"] [role="radiogroup"] { gap: 1px !important; }
 
     section[data-testid="stSidebar"] [role="radiogroup"] label {
-        background: rgba(255, 255, 255, 0.02) !important;
-        border: 1px solid rgba(255, 255, 255, 0.04) !important;
-        border-radius: var(--radius-sm) !important;
-        padding: 10px 16px !important;
-        transition: all var(--transition-fast) !important;
-        color: var(--text-muted) !important;
+        background: transparent !important;
+        border: 1px solid transparent !important;
+        border-radius: var(--r-sm) !important;
+        padding: 10px 14px !important;
+        color: var(--c-text-2) !important;
+        font-size: 0.88rem !important;
+        font-weight: 400 !important;
+        transition: all var(--ease-s) !important;
     }
 
     section[data-testid="stSidebar"] [role="radiogroup"] label:hover {
-        background: rgba(108, 99, 255, 0.06) !important;
-        border-color: rgba(108, 99, 255, 0.15) !important;
-        color: var(--text-main) !important;
+        background: rgba(255,255,255,0.04) !important;
+        color: var(--c-text-0) !important;
     }
 
     section[data-testid="stSidebar"] [role="radiogroup"] label[data-checked="true"],
     section[data-testid="stSidebar"] [role="radiogroup"] label:has(input:checked) {
-        background: rgba(108, 99, 255, 0.1) !important;
-        border-color: rgba(108, 99, 255, 0.3) !important;
-        color: var(--text-main) !important;
-        box-shadow: 0 0 20px rgba(108, 99, 255, 0.05);
+        background: rgba(0,230,118,0.07) !important;
+        border: 1px solid rgba(0,230,118,0.2) !important;
+        color: var(--c-text-0) !important;
+        font-weight: 500 !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Cards — Glassmorphism with Glow
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       CARDS — quiet structural surfaces
+    ══════════════════════════════════════════════════════════ */
     .vision-card {
-        background: var(--card-bg);
-        backdrop-filter: blur(20px) saturate(130%);
-        -webkit-backdrop-filter: blur(20px) saturate(130%);
-        border: 1px solid var(--card-border);
-        border-radius: var(--radius-lg);
-        padding: 28px;
+        background: var(--c-surface);
+        border: 1px solid var(--c-border);
+        border-radius: var(--r-md);
+        padding: 28px 30px;
         margin-bottom: 20px;
-        transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth), background var(--transition-smooth);
-        box-shadow: var(--shadow-md), var(--shadow-glow);
+        box-shadow: var(--sh-sm);
+        transition: border-color var(--ease-s), box-shadow var(--ease);
         position: relative;
-        overflow: hidden;
-    }
-
-    .vision-card::before {
-        content: '';
-        position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.2), transparent);
-        opacity: 0;
-        transition: opacity var(--transition-smooth);
     }
 
     .vision-card:hover {
-        transform: translateY(-3px);
-        border-color: var(--card-border-hover);
-        background: var(--card-bg-hover);
-        box-shadow: var(--shadow-lg), 0 0 50px rgba(108, 99, 255, 0.06);
+        border-color: var(--c-border-hi);
+        box-shadow: var(--sh-md);
     }
 
-    .vision-card:hover::before {
-        opacity: 1;
-    }
-
-    /* ═══════════════════════════════════════════════
-       Language Pill Badges
-       ═══════════════════════════════════════════════ */
-    .lang-badge-asl {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 16px;
-        border-radius: 24px;
-        font-size: 0.68rem;
+    /* ══════════════════════════════════════════════════════════
+       TYPOGRAPHY — the primary design element
+    ══════════════════════════════════════════════════════════ */
+    .gradient-text {
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(1.8rem, 3vw, 2.4rem);
         font-weight: 700;
-        letter-spacing: 1.8px;
-        background: rgba(108, 99, 255, 0.08);
-        color: var(--accent-primary-light);
-        border: 1px solid rgba(108, 99, 255, 0.2);
-        text-transform: uppercase;
-        box-shadow: 0 0 15px rgba(108, 99, 255, 0.05);
-    }
-    .lang-badge-isl {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 16px;
-        border-radius: 24px;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 1.8px;
-        background: rgba(255, 140, 66, 0.08);
-        color: var(--accent-isl);
-        border: 1px solid rgba(255, 140, 66, 0.2);
-        text-transform: uppercase;
-        box-shadow: 0 0 15px rgba(255, 140, 66, 0.05);
+        letter-spacing: -0.03em;
+        color: var(--c-text-0);
+        margin-bottom: 12px;
+        line-height: 1.12;
     }
 
-    /* ═══════════════════════════════════════════════
-       Typography
-       ═══════════════════════════════════════════════ */
     .card-title {
-        font-size: 0.72rem;
-        font-weight: 700;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.6rem;
+        font-weight: 600;
+        letter-spacing: 0.18em;
         text-transform: uppercase;
-        letter-spacing: 3px;
-        color: var(--text-muted);
-        margin-bottom: 18px;
+        color: var(--c-text-3);
+        margin-bottom: 14px;
         display: flex;
         align-items: center;
         gap: 8px;
-        font-family: 'Space Grotesk', sans-serif;
+    }
+
+    .card-title::before {
+        content: '';
+        display: inline-block;
+        width: 16px;
+        height: 1px;
+        background: var(--c-border-hi);
+        flex-shrink: 0;
     }
 
     .card-value {
-        font-size: 2.8rem;
-        font-weight: 900;
-        background: linear-gradient(160deg, #ffffff 30%, var(--accent-primary-light));
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        line-height: 1.1;
-        letter-spacing: -1.5px;
-        font-family: 'Space Grotesk', sans-serif;
-    }
-
-    /* Animated Gradient Heading */
-    .gradient-text {
-        font-size: 3rem;
-        font-weight: 900;
-        letter-spacing: -2px;
-        background: linear-gradient(300deg, var(--accent-primary), var(--accent-secondary), var(--accent-tertiary), var(--accent-primary));
-        background-size: 300% 300%;
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        animation: gradient-shift 8s ease infinite;
-        margin-bottom: 8px;
-        font-family: 'Space Grotesk', sans-serif;
-        line-height: 1.15;
-    }
-
-    @keyframes gradient-shift {
-        0%   { background-position: 0% 50%; }
-        50%  { background-position: 100% 50%; }
-        100% { background-position: 0% 50%; }
-    }
-
-    /* ═══════════════════════════════════════════════
-       Top-5 Prediction Bars
-       ═══════════════════════════════════════════════ */
-    .top5-container {
-        display: flex;
-        align-items: center;
-        margin-bottom: 12px;
-        font-family: 'JetBrains Mono', monospace;
-    }
-    .top5-label {
-        width: 32px;
+        font-family: 'Manrope', sans-serif;
+        font-size: clamp(2.4rem, 4vw, 3.2rem);
         font-weight: 800;
-        font-size: 1.15rem;
-        color: #fff;
+        letter-spacing: -0.05em;
+        color: var(--c-text-0);
+        line-height: 1;
     }
+
+    /* ══════════════════════════════════════════════════════════
+       LANGUAGE BADGES
+    ══════════════════════════════════════════════════════════ */
+    .lang-badge-asl {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 11px; border-radius: 20px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.6rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        background: var(--c-accent-lo); color: var(--c-accent);
+        border: 1px solid rgba(0,230,118,0.2);
+    }
+
+    .lang-badge-isl {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 3px 11px; border-radius: 20px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.6rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase;
+        background: rgba(43,165,165,0.09); color: var(--accent-isl);
+        border: 1px solid rgba(43,165,165,0.2);
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       TOP-5 PREDICTION BARS — thin, restrained
+    ══════════════════════════════════════════════════════════ */
+    .top5-container { display: flex; align-items: center; margin-bottom: 10px; }
+
+    .top5-label {
+        width: 26px;
+        font-family: 'Manrope', sans-serif;
+        font-weight: 700; font-size: 1rem;
+        color: var(--c-text-0);
+    }
+
     .top5-bar-bg {
         flex-grow: 1;
-        background: rgba(255,255,255,0.02);
-        border: 1px solid rgba(255,255,255,0.03);
-        border-radius: 8px;
-        height: 8px;
-        margin: 0 16px;
-        overflow: hidden;
-    }
-    .top5-bar-fill {
-        height: 100%;
-        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-        border-radius: 8px;
-        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 0 12px rgba(108, 99, 255, 0.3);
-    }
-    .top5-bar-fill-isl {
-        height: 100%;
-        background: linear-gradient(90deg, #ef4444, var(--accent-isl));
-        border-radius: 8px;
-        transition: width 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        box-shadow: 0 0 12px rgba(255, 140, 66, 0.3);
-    }
-    .top5-conf {
-        width: 45px;
-        text-align: right;
-        font-size: 0.82rem;
-        color: var(--text-muted);
-        font-weight: 500;
+        background: rgba(255,255,255,0.05);
+        border-radius: 2px; height: 2px;
+        margin: 0 16px; overflow: hidden;
     }
 
-    /* ═══════════════════════════════════════════════
-       Buttons — Refined Glass Buttons
-       ═══════════════════════════════════════════════ */
+    .top5-bar-fill {
+        height: 100%; background: var(--c-accent); border-radius: 2px;
+        transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .top5-bar-fill-isl {
+        height: 100%; background: var(--accent-isl); border-radius: 2px;
+        transition: width 0.5s cubic-bezier(.4,0,.2,1);
+    }
+
+    .top5-conf {
+        width: 40px; text-align: right;
+        font-size: 0.72rem; font-family: 'Inter', sans-serif;
+        color: var(--c-text-3); font-weight: 500;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       BUTTONS — minimal, editorial
+    ══════════════════════════════════════════════════════════ */
     .stButton > button {
-        background: rgba(255, 255, 255, 0.03) !important;
-        border: 1px solid rgba(255, 255, 255, 0.06) !important;
-        border-radius: var(--radius-sm) !important;
-        color: var(--text-secondary) !important;
+        background: transparent !important;
+        border: 1px solid var(--c-border-hi) !important;
+        border-radius: var(--r-sm) !important;
+        color: var(--c-text-2) !important;
         font-family: 'Inter', sans-serif !important;
-        font-weight: 600 !important;
-        font-size: 0.85rem !important;
-        padding: 10px 20px !important;
-        transition: all var(--transition-fast) !important;
-        width: 100%;
-        letter-spacing: 0.3px;
-        backdrop-filter: blur(8px);
+        font-weight: 500 !important;
+        font-size: 0.82rem !important;
+        letter-spacing: 0.04em !important;
+        padding: 9px 20px !important;
+        transition: all var(--ease-s) !important;
     }
+
     .stButton > button:hover {
-        background: rgba(108, 99, 255, 0.08) !important;
-        border-color: rgba(108, 99, 255, 0.2) !important;
-        color: var(--text-main) !important;
+        background: rgba(255,255,255,0.05) !important;
+        border-color: rgba(0,230,118,0.5) !important;
+        color: var(--c-text-0) !important;
         transform: translateY(-1px);
-        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
     }
+
     .stButton > button:active {
         transform: scale(0.98) !important;
+        opacity: 0.85 !important;
     }
 
-    /* Primary Button — Gradient Glow */
     button[kind="primary"] {
-        background: linear-gradient(135deg, var(--accent-primary), #8B5CF6) !important;
-        border: none !important;
+        background: var(--c-accent) !important;
+        border: 1px solid var(--c-accent) !important;
         color: #fff !important;
-        font-weight: 700 !important;
-        box-shadow: 0 4px 20px rgba(108, 99, 255, 0.25), 0 0 40px rgba(108, 99, 255, 0.08) !important;
-        letter-spacing: 0.5px;
-    }
-    button[kind="primary"]:hover {
-        box-shadow: 0 6px 30px rgba(108, 99, 255, 0.4), 0 0 60px rgba(108, 99, 255, 0.12) !important;
-        transform: translateY(-2px) !important;
-    }
-
-    /* Download button */
-    .stDownloadButton > button {
-        background: rgba(255, 255, 255, 0.03) !important;
-        border: 1px solid rgba(255, 255, 255, 0.06) !important;
-        border-radius: var(--radius-sm) !important;
-        color: var(--text-secondary) !important;
         font-weight: 600 !important;
-        transition: all var(--transition-fast) !important;
+        letter-spacing: 0.05em !important;
+        box-shadow: 0 2px 12px rgba(0,230,118,0.22) !important;
     }
+
+    button[kind="primary"]:hover {
+        background: #33EB91 !important;
+        border-color: #33EB91 !important;
+        box-shadow: 0 4px 24px rgba(0,230,118,0.35) !important;
+    }
+
+    .stDownloadButton > button {
+        background: transparent !important;
+        border: 1px solid var(--c-border-hi) !important;
+        border-radius: var(--r-sm) !important;
+        color: var(--c-text-2) !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        transition: all var(--ease-s) !important;
+    }
+
     .stDownloadButton > button:hover {
-        background: rgba(108, 99, 255, 0.08) !important;
-        border-color: rgba(108, 99, 255, 0.2) !important;
+        border-color: rgba(0,230,118,0.5) !important;
+        color: var(--c-text-0) !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Status Badges
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       BADGES
+    ══════════════════════════════════════════════════════════ */
     .badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 6px;
-        padding: 5px 14px;
-        border-radius: 24px;
-        font-size: 0.65rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 1.8px;
-        font-family: 'Space Grotesk', sans-serif;
-    }
-    .badge-ok {
-        background: rgba(16, 185, 129, 0.06);
-        color: var(--success);
-        border: 1px solid rgba(16, 185, 129, 0.15);
-        box-shadow: 0 0 12px rgba(16, 185, 129, 0.04);
-    }
-    .badge-err {
-        background: rgba(239, 68, 68, 0.06);
-        color: var(--danger);
-        border: 1px solid rgba(239, 68, 68, 0.15);
-    }
-    .badge-warn {
-        background: rgba(245, 158, 11, 0.06);
-        color: var(--warning);
-        border: 1px solid rgba(245, 158, 11, 0.15);
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 2px 9px; border-radius: 20px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.58rem; font-weight: 700;
+        letter-spacing: 0.14em; text-transform: uppercase;
     }
 
-    /* ═══════════════════════════════════════════════
-       Sentence & Translation Display
-       ═══════════════════════════════════════════════ */
+    .badge-ok   { background: rgba(46,169,106,0.08);  color: #2EA96A; border: 1px solid rgba(46,169,106,0.16); }
+    .badge-err  { background: rgba(196,64,64,0.08);   color: #C44040; border: 1px solid rgba(196,64,64,0.16); }
+    .badge-warn { background: rgba(200,137,26,0.08);  color: #C8891A; border: 1px solid rgba(200,137,26,0.16); }
+
+    /* ══════════════════════════════════════════════════════════
+       SENTENCE & OUTPUT — large editorial text areas
+    ══════════════════════════════════════════════════════════ */
     .sentence-box {
-        background: rgba(0, 0, 0, 0.4);
-        border: 1px solid rgba(255, 255, 255, 0.05);
-        border-radius: var(--radius-md);
-        padding: 24px 28px;
-        font-size: 1.3rem;
-        font-weight: 400;
-        min-height: 80px;
-        color: var(--text-secondary);
-        box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.4);
-        letter-spacing: 0.2px;
-        line-height: 1.6;
+        background: var(--c-base);
+        border: 1px solid var(--c-border);
+        border-radius: var(--r-md);
+        padding: 22px 26px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1.1rem; font-weight: 400;
+        min-height: 72px;
+        color: var(--c-text-2);
+        box-shadow: inset 0 1px 4px rgba(0,0,0,0.35);
+        line-height: 1.65;
     }
 
     .ai-sentence-box {
-        background: linear-gradient(135deg, rgba(108, 99, 255, 0.04), rgba(0, 212, 170, 0.03));
-        border: 1px solid rgba(108, 99, 255, 0.15);
-        border-radius: var(--radius-md);
-        padding: 24px 28px;
-        font-size: 1.3rem;
-        font-weight: 500;
-        min-height: 80px;
-        color: var(--text-main);
-        box-shadow: inset 0 1px 15px rgba(108, 99, 255, 0.04), 0 0 30px rgba(108, 99, 255, 0.03);
-        letter-spacing: 0.2px;
-        line-height: 1.6;
+        background: var(--c-raised);
+        border: 1px solid rgba(0,230,118,0.16);
+        border-radius: var(--r-md);
+        padding: 22px 26px;
+        font-family: 'Inter', sans-serif;
+        font-size: 1.1rem; font-weight: 500;
+        min-height: 72px;
+        color: var(--c-text-0);
+        line-height: 1.65;
         position: relative;
     }
 
     .ai-sentence-box::before {
         content: '';
         position: absolute;
-        top: -1px; left: 20%; right: 20%;
+        top: -1px; left: 14%; right: 14%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(108, 99, 255, 0.3), transparent);
+        background: linear-gradient(90deg, transparent, rgba(0,230,118,0.28), transparent);
     }
 
-    /* ═══════════════════════════════════════════════
-       Model Info Table
-       ═══════════════════════════════════════════════ */
-    .model-info-table {
-        width: 100%;
-        border-collapse: collapse;
-        font-size: 0.88rem;
-    }
+    /* ══════════════════════════════════════════════════════════
+       MODEL INFO TABLE
+    ══════════════════════════════════════════════════════════ */
+    .model-info-table { width: 100%; border-collapse: collapse; font-family: 'Inter', sans-serif; font-size: 0.82rem; }
     .model-info-table td {
-        padding: 12px 16px;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.03);
-        color: var(--text-muted);
+        padding: 10px 14px;
+        border-bottom: 1px solid rgba(255,255,255,0.04);
+        color: var(--c-text-3); line-height: 1.5;
     }
     .model-info-table td:first-child {
-        color: var(--text-secondary);
-        font-weight: 600;
-        white-space: nowrap;
-        font-size: 0.84rem;
+        color: var(--c-text-2); font-weight: 500; white-space: nowrap; width: 46%;
     }
-    .model-info-table tr:last-child td {
-        border-bottom: none;
-    }
-    .model-info-table tr:hover td {
-        background: rgba(108, 99, 255, 0.02);
-    }
+    .model-info-table tr:last-child td { border-bottom: none; }
+    .model-info-table tr:hover td { background: rgba(255,255,255,0.015); }
 
-    /* ═══════════════════════════════════════════════
-       File Uploader
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       FILE UPLOADER
+    ══════════════════════════════════════════════════════════ */
     [data-testid="stFileUploader"] {
-        border: 2px dashed rgba(108, 99, 255, 0.15) !important;
-        border-radius: var(--radius-md) !important;
-        background: rgba(108, 99, 255, 0.02) !important;
-        transition: all var(--transition-fast);
+        border: 1px dashed var(--c-border-hi) !important;
+        border-radius: var(--r-md) !important;
+        background: var(--c-raised) !important;
+        transition: border-color var(--ease-s), background var(--ease-s);
     }
 
     [data-testid="stFileUploader"]:hover {
-        border-color: rgba(108, 99, 255, 0.3) !important;
-        background: rgba(108, 99, 255, 0.04) !important;
+        border-color: rgba(0,230,118,0.4) !important;
+        background: rgba(0,230,118,0.03) !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Streamlit Info/Warning/Error Boxes
-       ═══════════════════════════════════════════════ */
-    .stAlert {
-        border-radius: var(--radius-sm) !important;
-        border: none !important;
-        backdrop-filter: blur(8px);
-    }
-
+    /* ══════════════════════════════════════════════════════════
+       STREAMLIT NATIVE COMPONENTS
+    ══════════════════════════════════════════════════════════ */
+    .stAlert { border-radius: var(--r-sm) !important; border: none !important; }
     div[data-testid="stAlert"] {
-        background: rgba(108, 99, 255, 0.05) !important;
-        border-left: 3px solid var(--accent-primary) !important;
-        border-radius: var(--radius-sm) !important;
+        background: rgba(0,230,118,0.05) !important;
+        border-left: 2px solid var(--c-accent) !important;
+        border-radius: var(--r-sm) !important;
+        color: var(--c-text-2) !important;
+        font-size: 0.86rem !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Expander
-       ═══════════════════════════════════════════════ */
     .streamlit-expanderHeader {
-        background: rgba(255, 255, 255, 0.02) !important;
-        border-radius: var(--radius-sm) !important;
-        border: 1px solid rgba(255, 255, 255, 0.04) !important;
-        font-weight: 600 !important;
-        color: var(--text-secondary) !important;
+        background: var(--c-raised) !important;
+        border-radius: var(--r-sm) !important;
+        border: 1px solid var(--c-border) !important;
+        font-size: 0.86rem !important;
+        font-weight: 500 !important;
+        color: var(--c-text-2) !important;
     }
 
     details {
-        border: 1px solid rgba(255, 255, 255, 0.04) !important;
-        border-radius: var(--radius-sm) !important;
-        background: rgba(255, 255, 255, 0.01) !important;
+        border: 1px solid var(--c-border) !important;
+        border-radius: var(--r-sm) !important;
+        background: var(--c-raised) !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Progress Bar
-       ═══════════════════════════════════════════════ */
     .stProgress > div > div {
-        background: rgba(255, 255, 255, 0.04) !important;
-        border-radius: 8px !important;
+        background: rgba(255,255,255,0.06) !important;
+        border-radius: 2px !important;
+        height: 2px !important;
     }
-
     .stProgress > div > div > div {
-        background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary)) !important;
-        border-radius: 8px !important;
-        box-shadow: 0 0 15px rgba(108, 99, 255, 0.3);
+        background: var(--c-accent) !important;
+        border-radius: 2px !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Spinner
-       ═══════════════════════════════════════════════ */
-    .stSpinner > div > div {
-        border-top-color: var(--accent-primary) !important;
-    }
+    .stSpinner > div > div { border-top-color: var(--c-accent) !important; }
 
-    /* ═══════════════════════════════════════════════
-       Metrics (st.metric)
-       ═══════════════════════════════════════════════ */
     [data-testid="stMetricValue"] {
-        font-family: 'Space Grotesk', sans-serif !important;
+        font-family: 'Manrope', sans-serif !important;
         font-weight: 800 !important;
-        color: var(--text-main) !important;
+        font-size: 2.6rem !important;
+        letter-spacing: -0.05em !important;
+        color: var(--c-text-0) !important;
+        line-height: 1 !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Hide Defaults & Scrollbar
-       ═══════════════════════════════════════════════ */
-    #MainMenu {visibility: hidden;}
-    header[data-testid="stHeader"] {visibility: hidden;}
-    footer {visibility: hidden;}
-
-    ::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-    ::-webkit-scrollbar-track {
-        background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-        background: rgba(108, 99, 255, 0.15);
-        border-radius: 4px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-        background: rgba(108, 99, 255, 0.3);
+    [data-testid="stMetricLabel"] {
+        font-family: 'Inter', sans-serif !important;
+        font-size: 0.6rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.16em !important;
+        text-transform: uppercase !important;
+        color: var(--c-text-3) !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Animated Pulse for Live Status
-       ═══════════════════════════════════════════════ */
-    @keyframes status-pulse {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.4; }
-    }
+    /* ══════════════════════════════════════════════════════════
+       SCROLLBAR
+    ══════════════════════════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(255,255,255,0.16); }
+
+    /* ══════════════════════════════════════════════════════════
+       MOTION — restrained, purposeful
+    ══════════════════════════════════════════════════════════ */
+    @keyframes pulse-dot { 0%,100%{opacity:1} 50%{opacity:0.3} }
 
     .status-live {
-        animation: status-pulse 2s ease-in-out infinite;
+        display: inline-flex;
+        align-items: center; gap: 6px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.68rem; font-weight: 600;
+        letter-spacing: 0.1em; text-transform: uppercase;
+        color: var(--c-ok);
     }
 
-    /* ═══════════════════════════════════════════════
-       Video Player
-       ═══════════════════════════════════════════════ */
+    .status-live::before {
+        content: '';
+        display: inline-block;
+        width: 5px; height: 5px; border-radius: 50%;
+        background: var(--c-ok);
+        animation: pulse-dot 2s ease-in-out infinite;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       VIDEO & IMAGES
+    ══════════════════════════════════════════════════════════ */
     video {
-        border-radius: var(--radius-md) !important;
-        border: 1px solid rgba(255, 255, 255, 0.05);
+        border-radius: var(--r-md) !important;
+        border: 1px solid var(--c-border);
+        width: 100% !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Images in main area
-       ═══════════════════════════════════════════════ */
-    .main img {
-        border-radius: var(--radius-sm);
-    }
+    .main img { border-radius: var(--r-sm); border: 1px solid var(--c-border); }
 
-    /* ═══════════════════════════════════════════════
-       Tab styling (if used)
-       ═══════════════════════════════════════════════ */
+    /* ══════════════════════════════════════════════════════════
+       TABS
+    ══════════════════════════════════════════════════════════ */
     .stTabs [data-baseweb="tab-list"] {
-        gap: 4px;
-        background: transparent;
+        gap: 0; background: transparent;
+        border-bottom: 1px solid var(--c-border);
     }
 
     .stTabs [data-baseweb="tab"] {
-        background: rgba(255, 255, 255, 0.02);
-        border-radius: var(--radius-sm);
-        border: 1px solid rgba(255, 255, 255, 0.04);
-        color: var(--text-muted);
-        font-weight: 600;
-        transition: all var(--transition-fast);
+        color: var(--c-text-3) !important;
+        font-size: 0.82rem !important;
+        font-weight: 500 !important;
+        letter-spacing: 0.03em !important;
+        padding: 10px 20px;
+        border-radius: 0;
+        border-bottom: 1px solid transparent;
+        margin-bottom: -1px;
+        transition: all var(--ease-s);
     }
 
-    .stTabs [data-baseweb="tab"]:hover {
-        background: rgba(108, 99, 255, 0.06);
-        color: var(--text-main);
-    }
+    .stTabs [data-baseweb="tab"]:hover { color: var(--c-text-1) !important; }
 
     .stTabs [aria-selected="true"] {
-        background: rgba(108, 99, 255, 0.1) !important;
-        border-color: rgba(108, 99, 255, 0.25) !important;
-        color: var(--text-main) !important;
+        color: var(--c-text-0) !important;
+        border-bottom-color: var(--c-accent) !important;
+        background: transparent !important;
     }
 
-    /* ═══════════════════════════════════════════════
-       Tooltip / Popover
-       ═══════════════════════════════════════════════ */
-    [data-testid="stTooltipContent"] {
-        background: var(--bg-surface) !important;
-        border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        border-radius: var(--radius-sm) !important;
-        color: var(--text-main) !important;
+    /* ══════════════════════════════════════════════════════════
+       HR dividers
+    ══════════════════════════════════════════════════════════ */
+    hr {
+        border: none !important;
+        border-top: 1px solid var(--c-border) !important;
+        margin: 28px 0 !important;
+    }
+
+    /* ══════════════════════════════════════════════════════════
+       HIDE CHROME
+    ══════════════════════════════════════════════════════════ */
+    #MainMenu { visibility: hidden; }
+    header[data-testid="stHeader"] { visibility: hidden; }
+    footer { visibility: hidden; }
+
+    /* ══════════════════════════════════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════════════════════════════════ */
+    @media (max-width: 768px) {
+        .main .block-container { padding-left: 1rem !important; padding-right: 1rem !important; }
+        .gradient-text { font-size: 1.6rem !important; }
+        .card-value { font-size: 2rem !important; }
+        .vision-card { padding: 18px 16px !important; }
     }
     </style>
     """,
@@ -797,15 +738,14 @@ st.markdown(
     f"""
     <div class="sticky-header">
         <div class="header-left">
-            <div class="header-brand">⬡ VISIONSL</div>
-            <div style="color: var(--text-dim); font-size: 0.85rem;">|</div>
-            <div style="font-weight: 600; font-size: 0.85rem; color: var(--text-secondary); letter-spacing: 0.5px;">{st.session_state.selected_language} Recognition</div>
+            <div class="header-brand">SIGN / LANGUAGE</div>
+            <div style="width:1px;height:14px;background:var(--c-border-hi);opacity:0.6;"></div>
+            <div style="font-size:0.72rem;color:var(--c-text-3);letter-spacing:0.1em;text-transform:uppercase;font-weight:500;">{st.session_state.selected_language}</div>
         </div>
         <div class="header-right">
-            <div style="font-size: 0.8rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">{current_model_txt}</div>
-            <div style="font-size: 0.8rem; color: var(--text-dim); font-family: 'JetBrains Mono', monospace;">{current_time}</div>
-            <div class="status-live" style="font-size: 0.8rem;">{model_status_dot} Live</div>
-            <div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-primary), #8B5CF6); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 0.8rem; cursor: pointer; box-shadow: 0 0 15px rgba(108, 99, 255, 0.25);">S</div>
+            <div style="font-size:0.68rem;color:var(--c-text-3);letter-spacing:0.06em;font-family:'Inter',monospace;">{current_model_txt}</div>
+            <div style="font-size:0.68rem;color:var(--c-text-3);letter-spacing:0.06em;font-family:'Inter',monospace;">{current_time}</div>
+            <div class="status-live">{'Engine Online' if res_ok else 'Engine Error'}</div>
         </div>
     </div>
     """,
@@ -822,9 +762,9 @@ with st.sidebar:
 
     st.markdown(
         """
-        <div style="text-align: center; margin-bottom: 1.5rem;">
-            <h2 style="margin:0; font-weight: 800; letter-spacing: -1px; margin-top: 10px;">Vision<span style="color:var(--accent-primary);">SL</span></h2>
-            <p style="color:var(--text-muted); font-size: 0.75rem; letter-spacing: 2px; margin-top: 4px;">ENTERPRISE EDITION</p>
+        <div style="padding: 20px 4px 18px 4px;">
+            <div style="font-family:'Manrope',sans-serif;font-size:1.05rem;font-weight:700;color:var(--c-text-0);letter-spacing:-0.01em;margin-bottom:4px;">Sign / Language</div>
+            <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);">AI Interpreter — ASL &amp; ISL</div>
         </div>
         """,
         unsafe_allow_html=True,
@@ -837,10 +777,10 @@ with st.sidebar:
     )
     st.session_state.app_mode = app_mode
 
-    st.markdown("<br><hr style='border-color: rgba(255,255,255,0.05);'>", unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;border-top:1px solid var(--c-border);margin:16px 0;">', unsafe_allow_html=True)
 
     # ── Language Selector ──
-    st.markdown('<div class="card-title">🌐 Recognition Language</div>', unsafe_allow_html=True)
+    st.markdown('<div class="card-title">Language</div>', unsafe_allow_html=True)
     lang_choice = st.radio(
         "Recognition Language",
         options=config.SUPPORTED_LANGUAGES,
@@ -864,30 +804,30 @@ with st.sidebar:
     else:
         st.markdown('<span class="lang-badge-isl">● ISL ACTIVE</span>', unsafe_allow_html=True)
 
-    st.markdown("<br><hr style='border-color: rgba(255,255,255,0.05);'>", unsafe_allow_html=True)
+    st.markdown('<hr style="border:none;border-top:1px solid var(--c-border);margin:16px 0;">', unsafe_allow_html=True)
 
     # System Status Panel
-    st.markdown('<div class="card-title">🖥 System Status</div>', unsafe_allow_html=True)
+    st.markdown('<div class="card-title">System</div>', unsafe_allow_html=True)
 
     status_html = ""
     # Models
     if res_ok:
         mgr: ModelManager = st.session_state.model_manager
         loaded_langs = " | ".join(mgr.available_languages)
-        status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-ok">● MODELS</span> <span style="font-size:0.8rem; color:#a1a1aa;">{loaded_langs}</span></div>'
+        status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-ok">MODELS</span> <span style="font-size:0.75rem;color:var(--c-text-2);">{loaded_langs}</span></div>'
     else:
-        status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-err">● MODEL</span> <span style="font-size:0.8rem; color:#a1a1aa;">Failed</span></div>'
+        status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-err">MODEL</span> <span style="font-size:0.75rem;color:var(--c-text-2);">Failed</span></div>'
 
     # API
     if config.GROQ_API_KEY:
-        status_html += '<div style="margin-bottom:8px;"><span class="badge badge-ok">● API</span> <span style="font-size:0.8rem; color:#a1a1aa;">Connected (Groq)</span></div>'
+        status_html += '<div style="margin-bottom:8px;"><span class="badge badge-ok">API</span> <span style="font-size:0.75rem;color:var(--c-text-2);">Groq / Connected</span></div>'
     else:
-        status_html += '<div style="margin-bottom:8px;"><span class="badge badge-warn">● API</span> <span style="font-size:0.8rem; color:#a1a1aa;">No Key</span></div>'
+        status_html += '<div style="margin-bottom:8px;"><span class="badge badge-warn">API</span> <span style="font-size:0.75rem;color:var(--c-text-2);">No Key Set</span></div>'
 
     # Runtime
     runtime = int(time.time() - st.session_state.init_time)
     mins, secs = divmod(runtime, 60)
-    status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-ok">● UPTIME</span> <span style="font-size:0.8rem; color:#a1a1aa; font-family: monospace;">{mins:02d}:{secs:02d}</span></div>'
+    status_html += f'<div style="margin-bottom:8px;"><span class="badge badge-ok">UPTIME</span> <span style="font-size:0.72rem;color:var(--c-text-3);font-family:monospace;">{mins:02d}:{secs:02d}</span></div>'
 
     st.markdown(status_html, unsafe_allow_html=True)
 
@@ -897,7 +837,7 @@ with st.sidebar:
 # ──────────────────────────────────────────────
 def render_top5_html(top_k: list[tuple[str, float]], language: str = config.LANG_ASL) -> str:
     bar_class = "top5-bar-fill" if language == config.LANG_ASL else "top5-bar-fill-isl"
-    html = '<div class="vision-card"><div class="card-title">🔮 Top Predictions</div>'
+    html = '<div class="vision-card"><div class="ed-label">CONFIDENCE</div>'
     for label, conf in top_k:
         pct = int(conf * 100)
         html += f"""
@@ -915,7 +855,11 @@ def render_top5_html(top_k: list[tuple[str, float]], language: str = config.LANG
 # MODE 1: LIVE CAMERA
 # ==============================================================================
 if app_mode == "Real-time":
-    st.markdown('<div class="gradient-text">Live Translation</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Live Translation</div>
+</div>''', unsafe_allow_html=True)
     st.info("💡 **Instructions:** Click **Start Engine** and sign in front of your camera. **ASL** requires 1 hand, while **ISL** requires 2 hands. The translation will automatically appear in the board above once stabilized.")
     with st.expander("🧠 How does Live Translation work?"):
         st.markdown(
@@ -931,14 +875,14 @@ if app_mode == "Real-time":
     lang_cfg = get_active_lang_config()
 
     # 1. TOP ROW: Translation Board (Highly Accessible)
-    st.markdown('<div class="vision-card" style="border: 2px solid var(--accent-primary); box-shadow: 0 0 30px rgba(100, 255, 218, 0.1);">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title" style="color: var(--accent-primary);">✨ Translation Board</div>', unsafe_allow_html=True)
+    st.markdown('<div class="vision-card" style="border: 1px solid rgba(0,230,118,0.2); box-shadow: none;">', unsafe_allow_html=True)
+    st.markdown('<div class="ed-label">YOUR MESSAGE</div>', unsafe_allow_html=True)
     ai_ph = st.empty()
     ai_ph.markdown(f'<div class="ai-sentence-box" style="font-size: 2.2rem; min-height: 120px;">{st.session_state.corrected_sentence or "Translation will appear here..."}</div>', unsafe_allow_html=True)
 
     ca1, ca2, ca3 = st.columns(3)
     with ca1:
-        if st.button("🤖 Enhance Translation", type="primary"):
+        if st.button("LANGUAGE REFINEMENT", type="primary"):
             raw = st.session_state.sentence_builder.get_sentence()
             if raw:
                 with st.spinner("Processing via AI..."):
@@ -946,7 +890,7 @@ if app_mode == "Real-time":
                     st.session_state.corrected_sentence = corr
                     st.rerun()
     with ca2:
-        if st.button("🔊 Speak Aloud"):
+        if st.button("SPEAK"):
             txt = st.session_state.corrected_sentence or st.session_state.sentence_builder.get_sentence()
             if txt:
                 st.session_state.tts.speak(txt)
@@ -979,14 +923,14 @@ if app_mode == "Real-time":
 
     with side_col:
         st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-        st.markdown('<div class="card-title">📝 Current Signs</div>', unsafe_allow_html=True)
+        st.markdown('<div class="ed-label">RAW INPUT</div>', unsafe_allow_html=True)
         sentence_ph = st.empty()
         sentence_ph.markdown(f'<div class="sentence-box" style="margin-bottom: 20px;">{st.session_state.sentence_builder.get_sentence() or "Waiting..."}</div>', unsafe_allow_html=True)
 
         st.markdown('</div>', unsafe_allow_html=True)
         st.markdown('</div>', unsafe_allow_html=True)
 
-        st.markdown('<div class="vision-card"><div class="card-title">📊 Diagnostics</div>', unsafe_allow_html=True)
+        st.markdown('<div class="vision-card"><div class="ed-label">TELEMETRY</div>', unsafe_allow_html=True)
         fps_placeholder = st.empty()
         frames_placeholder = st.empty()
         
@@ -1118,9 +1062,9 @@ if app_mode == "Real-time":
     else:
         cam_placeholder.markdown(
             """
-            <div style="text-align:center; padding:100px 20px; background: rgba(0,0,0,0.5);">
-                <div style="font-size:4rem; margin-bottom:10px;">📷</div>
-                <div style="color:var(--text-muted);">Camera is offline. Click <b>Start Engine</b>.</div>
+            <div style="text-align:center; padding:100px 20px; background: var(--c-raised); border-radius: var(--r-md); border: 1px dashed var(--c-border-hi);">
+                <div style="font-size:3.5rem; margin-bottom:14px; opacity:0.3;">◎</div>
+                <div style="color:var(--text-muted); font-size:0.95rem; font-family:'Inter',sans-serif;">Camera is offline. Click <b style="color:var(--text-secondary);">Start Engine</b> to begin.</div>
             </div>
             """, unsafe_allow_html=True
         )
@@ -1129,7 +1073,11 @@ if app_mode == "Real-time":
 # MODE 2: IMAGE UPLOAD
 # ==============================================================================
 elif app_mode == "Image Recognition":
-    st.markdown('<div class="gradient-text">Image Processing</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Image Analysis</div>
+</div>''', unsafe_allow_html=True)
     st.info("💡 **Instructions:** Upload a clear image of your hands. The model will extract the hands and predict the sign. Ensure 1 hand is visible for ASL, and 2 hands for ISL.")
     with st.expander("🧠 How does Image Processing work?"):
         st.markdown(
@@ -1143,15 +1091,15 @@ elif app_mode == "Image Recognition":
     lang = st.session_state.selected_language
 
     # 1. TOP ROW: Translation Board
-    st.markdown('<div class="vision-card" style="border: 2px solid var(--accent-primary); box-shadow: 0 0 30px rgba(100, 255, 218, 0.1);">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title" style="color: var(--accent-primary);">✨ Translation Board</div>', unsafe_allow_html=True)
+    st.markdown('<div class="vision-card" style="border: 1px solid rgba(0,230,118,0.2); box-shadow: none;">', unsafe_allow_html=True)
+    st.markdown('<div class="ed-label">YOUR MESSAGE</div>', unsafe_allow_html=True)
 
     img_display_text = st.session_state.get("img_corrected_sentence", "") or st.session_state.sentence_builder.get_sentence() or "Translation will appear here..."
     st.markdown(f'<div class="ai-sentence-box" style="font-size: 2.2rem; min-height: 120px;">{img_display_text}</div>', unsafe_allow_html=True)
 
     ca1, ca2, ca3, ca4 = st.columns(4)
     with ca1:
-        if st.button("🤖 Enhance Translation", type="primary", key="enhance_img"):
+        if st.button("LANGUAGE REFINEMENT", type="primary", key="enhance_img"):
             raw = st.session_state.sentence_builder.get_sentence()
             if raw:
                 with st.spinner("Processing via AI..."):
@@ -1167,7 +1115,7 @@ elif app_mode == "Image Recognition":
             st.session_state.img_corrected_sentence = ""
             st.rerun()
     with ca3:
-        if st.button("🔊 Speak Aloud", key="speak_img"):
+        if st.button("SPEAK", key="speak_img"):
             txt = st.session_state.get("img_corrected_sentence", "") or st.session_state.sentence_builder.get_sentence()
             if txt:
                 st.session_state.tts.speak(txt)
@@ -1248,7 +1196,11 @@ elif app_mode == "Image Recognition":
 # MODE 3: VIDEO PROCESSING
 # ==============================================================================
 elif app_mode == "Video Recognition":
-    st.markdown('<div class="gradient-text">Video Processing</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Video Analysis</div>
+</div>''', unsafe_allow_html=True)
     st.info("💡 **Instructions:** Upload a short video file. The system will process each frame, predict the signs, and output a downloadable video with bounding boxes and translation subtitles.")
     with st.expander("🧠 How does Video Batch Processing work?"):
         st.markdown(
@@ -1320,7 +1272,11 @@ elif app_mode == "Video Recognition":
 # MODE 4: ANALYTICS DASHBOARD
 # ==============================================================================
 elif app_mode == "Analytics & Models":
-    st.markdown('<div class="gradient-text">System Analytics</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Analytics</div>
+</div>''', unsafe_allow_html=True)
 
     lang = st.session_state.selected_language
     lang_cfg = get_active_lang_config()
@@ -1331,14 +1287,14 @@ elif app_mode == "Analytics & Models":
     with col1:
         st.markdown(f"""
         <div class="vision-card">
-            <div class="card-title">💻 CPU USAGE</div>
+            <div class="card-title">CPU</div>
             <div class="card-value">{metrics['cpu_percent']}%</div>
         </div>
         """, unsafe_allow_html=True)
     with col2:
         st.markdown(f"""
         <div class="vision-card">
-            <div class="card-title">🧠 RAM USAGE</div>
+            <div class="card-title">RAM</div>
             <div class="card-value">{metrics['ram_percent']}%</div>
             <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px;">{metrics['ram_used_gb']:.1f} GB Used</div>
         </div>
@@ -1347,7 +1303,7 @@ elif app_mode == "Analytics & Models":
         avg_conf = (st.session_state.sum_confidence / st.session_state.total_predictions * 100) if st.session_state.total_predictions > 0 else 0
         st.markdown(f"""
         <div class="vision-card">
-            <div class="card-title">🎯 AVG CONFIDENCE</div>
+            <div class="card-title">Avg Confidence</div>
             <div class="card-value">{avg_conf:.1f}%</div>
             <div style="color:var(--text-muted); font-size:0.8rem; margin-top:4px;">Over {st.session_state.total_predictions} inferences</div>
         </div>
@@ -1355,36 +1311,36 @@ elif app_mode == "Analytics & Models":
 
     # ── Live Prediction Metrics ──────────────────────────────────────
     st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">⚡ Live Inference Metrics</div>', unsafe_allow_html=True)
+    st.markdown('<div class="card-title">Live Metrics</div>', unsafe_allow_html=True)
 
     badge_cls = "lang-badge-asl" if lang == config.LANG_ASL else "lang-badge-isl"
     m1, m2, m3, m4, m5 = st.columns(5)
     with m1:
         st.markdown(f"""
         <div style="text-align:center;">
-            <div class="card-title" style="justify-content:center;">🌐 LANGUAGE</div>
+            <div class="ed-label" style="justify-content:center;">LANGUAGE</div>
             <span class="{badge_cls}">● {lang}</span>
         </div>""", unsafe_allow_html=True)
     with m2:
         st.markdown(f"""
         <div style="text-align:center;">
-            <div class="card-title" style="justify-content:center;">🤖 MODEL</div>
-            <div style="font-size:0.9rem; font-weight:600; color:var(--text-main);">{lang_cfg['backbone']}</div>
+            <div class="ed-label" style="justify-content:center;">MODEL</div>
+            <div style="font-size:0.9rem; font-weight:600; color:var(--c-text-0);">{lang_cfg['backbone']}</div>
         </div>""", unsafe_allow_html=True)
     with m3:
         isize = lang_cfg['input_size']
         st.markdown(f"""
         <div style="text-align:center;">
-            <div class="card-title" style="justify-content:center;">📐 RESOLUTION</div>
-            <div style="font-size:0.9rem; font-weight:600; color:var(--text-main);">{isize[0]}×{isize[1]}</div>
+            <div class="ed-label" style="justify-content:center;">RESOLUTION</div>
+            <div style="font-size:0.9rem; font-weight:600; color:var(--c-text-0);">{isize[0]}×{isize[1]}</div>
         </div>""", unsafe_allow_html=True)
     with m4:
         pred_letter = st.session_state.last_prediction
         pred_conf = st.session_state.last_confidence * 100
         st.markdown(f"""
         <div style="text-align:center;">
-            <div class="card-title" style="justify-content:center;">🔤 PREDICTION</div>
-            <div style="font-size:1.8rem; font-weight:800; color:var(--accent-primary);">{pred_letter}</div>
+            <div class="ed-label" style="justify-content:center;">PREDICTION</div>
+            <div style="font-size:2.4rem; font-weight:800; color:var(--c-text-0); letter-spacing:-0.04em;">{pred_letter}</div>
             <div style="font-size:0.8rem; color:var(--text-muted);">{pred_conf:.1f}%</div>
         </div>""", unsafe_allow_html=True)
     with m5:
@@ -1392,8 +1348,8 @@ elif app_mode == "Analytics & Models":
         fps_val = st.session_state.fps_counter.tick() if st.session_state.camera_running else st.session_state.fps
         st.markdown(f"""
         <div style="text-align:center;">
-            <div class="card-title" style="justify-content:center;">⏱ LATENCY</div>
-            <div style="font-size:0.9rem; font-weight:600; color:var(--text-main);">{pred_ms:.1f} ms</div>
+            <div class="ed-label" style="justify-content:center;">LATENCY</div>
+            <div style="font-size:0.9rem; font-weight:600; color:var(--c-text-0);">{pred_ms:.1f} ms</div>
             <div style="font-size:0.8rem; color:var(--text-muted);">{fps_val:.1f} FPS</div>
         </div>""", unsafe_allow_html=True)
 
@@ -1401,14 +1357,14 @@ elif app_mode == "Analytics & Models":
 
     # ── Model Architecture Cards ──────────────────────────────────────
     st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">🏗 Model Architecture Breakdown</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ed-label">THE ENGINE</div>', unsafe_allow_html=True)
 
     arc1, arc2 = st.columns(2)
     with arc1:
         asl_cfg = config.LANGUAGE_CONFIG[config.LANG_ASL]
         st.markdown("""
-        <div style="border:1px solid rgba(100,255,218,0.2); border-radius:12px; padding:16px; margin-bottom:8px;">
-            <div style="color:var(--accent-primary); font-weight:700; margin-bottom:12px; font-size:0.85rem; letter-spacing:2px;">🇺🇸 MOBILENET (ASL)</div>
+        <div style="border:1px solid var(--c-border); border-radius:12px; padding:16px; margin-bottom:8px;">
+            <div style="color:var(--c-accent); font-weight:600; margin-bottom:14px; font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase;">🇺🇸 MOBILENET (ASL)</div>
         """, unsafe_allow_html=True)
         st.markdown(f"""
         <table class="model-info-table">
@@ -1416,7 +1372,7 @@ elif app_mode == "Analytics & Models":
             <tr><td>Input Size</td><td>{asl_cfg['input_size'][0]}×{asl_cfg['input_size'][1]}×3</td></tr>
             <tr><td>Classes</td><td>{len(asl_cfg['class_labels'])}</td></tr>
             <tr><td>Preprocessing</td><td>MobileNetV3 [-1, 1]</td></tr>
-            <tr><td>Validation Accuracy</td><td style="color:var(--accent-primary); font-weight:700;">{asl_cfg['validation_accuracy']}%</td></tr>
+            <tr><td>Validation Accuracy</td><td style="color:var(--c-accent); font-weight:700;">{asl_cfg['validation_accuracy']}%</td></tr>
             <tr><td>Hand Detection</td><td>MediaPipe Tasks API</td></tr>
             <tr><td>LLM Engine</td><td>Grok-3-mini (xAI)</td></tr>
         </table>
@@ -1425,8 +1381,8 @@ elif app_mode == "Analytics & Models":
     with arc2:
         isl_cfg = config.LANGUAGE_CONFIG[config.LANG_ISL]
         st.markdown("""
-        <div style="border:1px solid rgba(249,115,22,0.2); border-radius:12px; padding:16px; margin-bottom:8px;">
-            <div style="color:var(--accent-isl); font-weight:700; margin-bottom:12px; font-size:0.85rem; letter-spacing:2px;">🇮🇳 EFFICIENTNET (ISL)</div>
+        <div style="border:1px solid var(--c-border); border-radius:12px; padding:16px; margin-bottom:8px;">
+            <div style="color:var(--accent-isl); font-weight:600; margin-bottom:14px; font-size:0.6rem; letter-spacing:0.16em; text-transform:uppercase;">🇮🇳 EFFICIENTNET (ISL)</div>
         """, unsafe_allow_html=True)
         st.markdown(f"""
         <table class="model-info-table">
@@ -1444,7 +1400,7 @@ elif app_mode == "Analytics & Models":
 
     # Download History
     if st.session_state.prediction_history:
-        st.markdown('<div class="vision-card"><div class="card-title">📜 Prediction History</div>', unsafe_allow_html=True)
+        st.markdown('<div class="vision-card"><div class="ed-label">HISTORY</div>', unsafe_allow_html=True)
         csv_bytes = Exporter.get_csv_download_bytes(st.session_state.prediction_history)
         st.download_button("📥 Export History (CSV)", csv_bytes, "history.csv", "text/csv")
         st.markdown('</div>', unsafe_allow_html=True)
@@ -1456,7 +1412,11 @@ elif app_mode == "Analytics & Models":
 # MODE 6: EVALUATION
 # ==============================================================================
 elif app_mode == "Evaluation":
-    st.markdown('<div class="gradient-text">Evaluation Dashboard</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Evaluation</div>
+</div>''', unsafe_allow_html=True)
     render_evaluation_dashboard(st.session_state.model_manager)
 
 
@@ -1464,11 +1424,15 @@ elif app_mode == "Evaluation":
 # MODE 7: SETTINGS
 # ==============================================================================
 elif app_mode == "Settings":
-    st.markdown('<div class="gradient-text">Settings</div>', unsafe_allow_html=True)
+    st.markdown(f'''
+<div style="margin-bottom:28px;">
+  <div style="font-size:0.6rem;font-weight:600;letter-spacing:0.18em;text-transform:uppercase;color:var(--c-text-3);margin-bottom:8px;display:flex;align-items:center;gap:8px;"><span style="display:inline-block;width:14px;height:1px;background:var(--c-border-hi);"></span>SignLanguage.AI</div>
+  <div class="gradient-text">Settings</div>
+</div>''', unsafe_allow_html=True)
 
     # ── Recognition Language ──────────────────────────────────────────
     st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">🌐 Recognition Language</div>', unsafe_allow_html=True)
+    st.markdown('<div class="card-title">Recognition Language</div>', unsafe_allow_html=True)
     st.markdown(
         "<p style='color:var(--text-muted); font-size:0.9rem; margin-bottom:18px;'>"
         "Switching the language immediately switches the entire prediction pipeline "
@@ -1502,19 +1466,19 @@ elif app_mode == "Settings":
     isize = lang_cfg["input_size"]
 
     st.markdown(f"""
-    <div style="margin-top:16px; padding:16px; border-radius:10px; background:rgba(255,255,255,0.03); border:1px solid rgba(255,255,255,0.06);">
+    <div style="margin-top:16px; padding:16px; border-radius:var(--r-sm); background:var(--c-raised); border:1px solid var(--c-border);">
         <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Active Language:</span> <span class="{badge_cls}">● {lang}</span></div>
-        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Model Backbone:</span> <span style="color:var(--text-main); font-weight:600;">{lang_cfg['backbone']}</span></div>
-        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Input Resolution:</span> <span style="color:var(--text-main); font-weight:600;">{isize[0]}×{isize[1]}</span></div>
-        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Number of Classes:</span> <span style="color:var(--text-main); font-weight:600;">{len(lang_cfg['class_labels'])}</span></div>
-        <div><span style="color:var(--text-muted);">Validation Accuracy:</span> <span style="font-weight:700; color:var(--accent-primary);">{lang_cfg['validation_accuracy']}%</span></div>
+        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Model Backbone:</span> <span style="color:var(--text-primary); font-weight:600;">{lang_cfg['backbone']}</span></div>
+        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Input Resolution:</span> <span style="color:var(--text-primary); font-weight:600;">{isize[0]}×{isize[1]}</span></div>
+        <div style="margin-bottom:8px;"><span style="color:var(--text-muted);">Number of Classes:</span> <span style="color:var(--text-primary); font-weight:600;">{len(lang_cfg['class_labels'])}</span></div>
+        <div><span style="color:var(--text-muted);">Validation Accuracy:</span> <span style="font-weight:700; color:var(--c-accent);">{lang_cfg['validation_accuracy']}%</span></div>
     </div>
     """, unsafe_allow_html=True)
     st.markdown('</div>', unsafe_allow_html=True)
 
     # ── Model Status ──────────────────────────────────────────────────
     st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">🤖 Loaded Models</div>', unsafe_allow_html=True)
+    st.markdown('<div class="card-title">Loaded Models</div>', unsafe_allow_html=True)
 
     if res_ok:
         mgr: ModelManager = st.session_state.model_manager
@@ -1535,7 +1499,7 @@ elif app_mode == "Settings":
 
     # ── Confidence Threshold (informational) ─────────────────────────
     st.markdown('<div class="vision-card">', unsafe_allow_html=True)
-    st.markdown('<div class="card-title">⚙ Prediction Settings</div>', unsafe_allow_html=True)
+    st.markdown('<div class="ed-label">CONFIGURATION</div>', unsafe_allow_html=True)
     st.markdown(f"""
     <table class="model-info-table" style="width:100%">
         <tr><td>Confidence Threshold</td><td>{config.DEFAULT_CONFIDENCE_THRESHOLD * 100:.0f}%</td></tr>
